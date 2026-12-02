@@ -2,7 +2,7 @@
 
 Cada entrada indica la fecha, qué cambió y su justificación. El commit de cada cambio se ve con `git log`, y las decisiones están en `docs/bitacora_decisiones.md`.
 
-## [S1] 2026-12-02 · Correcciones tras la auditoría de la entrega
+## [S1] 2026-12-02 · Correcciones tras revisar la entrega contra los requisitos
 
 ### Agregado
 - `src/mcdi501/`: población y objetivo en una sola definición, intervalos y pruebas reutilizables, y JSON con comparación por tolerancia.
@@ -24,7 +24,7 @@ Cada entrada indica la fecha, qué cambió y su justificación. El commit de cad
 - La d de Cohen usa la varianza combinada ponderada.
 
 ### Justificación
-- La auditoría contra el enunciado de Canvas, la plantilla, el ejemplo resuelto del docente y la presentación de la semana 1 mostró requisitos sin cubrir: tres variables numéricas con IC, frecuencias de las categóricas, prueba Z y tamaño del efecto.
+- Al revisar la primera versión contra el enunciado de Canvas, la plantilla, el ejemplo resuelto del docente y la presentación de la semana 1 aparecieron requisitos sin cubrir: tres variables numéricas con IC, frecuencias de las categóricas, prueba Z y tamaño del efecto.
 - Los módulos y las pruebas aseguran que la S2 y la S3 usen exactamente los mismos estimadores.
 
 ## [S1] 2026-12-02 · Análisis exploratorio e inferencial

@@ -76,4 +76,4 @@ Las conclusiones se sostienen al repetir las pruebas sin los días 6 y 20, que c
 
 ## Uso de herramientas de inteligencia artificial
 
-Se utilizó un asistente de inteligencia artificial generativa como apoyo para explicar conceptos y revisar código. Las decisiones, la ejecución de los notebooks, los commits y la revisión final son del autor.
+Se utilizó un asistente de inteligencia artificial generativa como apoyo en la programación, la redacción y la verificación de resultados. El autor definió el problema y las decisiones de análisis, ejecutó los notebooks, hizo los commits, revisó cada resultado y es responsable del contenido.
