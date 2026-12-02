@@ -11,7 +11,7 @@ En el NOC de un operador móvil, cada incidencia con pérdida de servicio baja e
 
 ## Datos, población y objetivo
 
-- **Fuente:** incidencias de octubre de 2026 del sistema de tickets del NOC, anonimizadas: sitios, servicios y personas reemplazados por códigos, texto libre omitido. La entrada es la tabla limpia del proyecto de MCDI500, en `data/raw/incidencias_limpio_mcdi500.csv` (SHA-256 `4ad2487500af5cc9…`; origen en https://github.com/edgararciav-cpu/mcdi500-grupo6). El docente revisó y aprobó el dataset el 01-12-2026.
+- **Fuente:** incidencias de octubre de 2026 del sistema de tickets del NOC, anonimizadas: sitios, servicios y personas reemplazados por códigos, texto libre omitido. La entrada es la tabla limpia del proyecto de MCDI500, en `data/raw/incidencias_limpio_mcdi500.csv` (SHA-256 `4ad2487500af5cc9…`; origen en https://github.com/edgararciav-cpu/mcdi500-grupo6). El docente revisó y aprobó el dataset el 01-12-2026, y WOM autoriza su uso académico y su publicación en este repositorio público.
 - **Población:** las 2.384 incidencias que afectan el uptime (criticidad P1, P2, P3 y P3E, sin canceladas).
 - **Objetivo:** `prolongada` = 1 si la falla duró más de 8 horas. Las 80 abiertas cuentan como prolongadas. Son 1.180 positivos (49,5 %).
 - **Variables excluidas** porque delatan o definen el objetivo: la criticidad P3E (se trata como P3), `es_extendida`, las fechas de cierre, las duraciones, el estado y el tiempo de respuesta.
