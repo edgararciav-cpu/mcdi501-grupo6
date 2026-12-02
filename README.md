@@ -20,13 +20,19 @@ En el NOC de un operador móvil, cada incidencia con pérdida de servicio baja e
 ## Estructura
 
 ```
-data/raw/        tabla de entrada (no se modifica)
-data/processed/  población con faltantes MCAR y valores originales
-docs/            resultados en JSON, figuras y bitácora de decisiones
-S1/              Sumativa 1: análisis exploratorio e inferencial
-S2/              Sumativa 2: validación con simulación y remuestreo
-changelog.md     cambios por sumativa, con fecha, commit y justificación
+data/raw/            tabla de entrada (no se modifica)
+data/processed/      población con faltantes MCAR y valores originales
+src/mcdi501/         poblacion.py (carga, población y objetivo), inferencia.py (intervalos y pruebas),
+                     resultados.py (JSON y comparación con tolerancia)
+tests/               36 pruebas de casos normales, límite y de excepción (unittest)
+S1/                  Sumativa 1: análisis exploratorio e inferencial
+S2/                  Sumativa 2: validación con simulación y remuestreo
+docs/                resultados en JSON, figuras y bitácora de decisiones
+.github/workflows/   ejecuta las pruebas en Windows y Linux en cada push
+changelog.md         cambios por sumativa, con fecha y justificación
 ```
+
+Los notebooks importan `src/mcdi501`, así que la población, el objetivo y los estimadores son los mismos en la S1, la S2 y la S3.
 
 ## Cómo ejecutar (Windows, PowerShell)
 
@@ -41,15 +47,24 @@ python -m venv .venv
 
 Abrir `S1/S1_analisis_exploratorio_inferencial.ipynb`, elegir el kernel **Python (mcdi501)** y ejecutar *Kernel → Restart Kernel and Run All Cells*. En macOS o Linux se usa `.venv/bin/python`.
 
+Las pruebas se ejecutan desde la raíz con:
+
+```
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+**Requisito:** Python 3.14. Las versiones fijas de `requirements.txt` (por ejemplo pandas 3.1 y numpy 2.5) no instalan en versiones anteriores.
+
 ## Resultados de la Sumativa 1
 
 | Pregunta | Resultado |
 |---|---|
 | ¿Qué parte de las fallas se prolonga? | 49,5 % (IC 95 %: 47,5 % a 51,5 %) |
 | ¿Cuánto dura una falla típica? | Mediana de 7,1 h (IC 95 %: 6,5 a 7,9 h); media geométrica de 8,0 h (7,4 a 8,6 h) |
-| ¿Influye la franja horaria? | Sí: 64,8 % de prolongadas entre las 19 y las 23 h contra 39,0 % entre las 7 y las 12 h (χ², p < 0,001, V = 0,20) |
+| ¿Cuántas incidencias recibe el NOC por día? | 76,9 en promedio (IC 95 %: 66,8 a 87,1); 71,1 sin los días 6 y 20 |
+| ¿Influye la franja horaria? | Sí: 64,8 % de prolongadas entre las 19 y las 23 h contra 39,0 % entre las 7 y las 12 h (χ², p < 0,001, V = 0,20); riesgo 1,66 veces mayor de noche (Z de dos proporciones, p < 0,001) |
 | ¿Influye la región? | Sí: de 25 % (XI) a 77 % (XV) (χ², p < 0,001, V = 0,24) |
-| ¿Duran más las fallas de proveedor de transmisión que las de energía? | No se rechaza H0 (Welch p = 0,11; Mann-Whitney p = 0,052) |
+| ¿Difiere la duración de las fallas de proveedor de transmisión y de energía? | No se rechaza H0 (Welch p = 0,11; Mann-Whitney p = 0,052; d = 0,13), pero la potencia es solo del 32 %: falta evidencia, no se prueba igualdad |
 
 Las conclusiones se sostienen al repetir las pruebas sin los días 6 y 20, que concentran eventos masivos de energía. El detalle está en `docs/resultados_s1.json`.
 
