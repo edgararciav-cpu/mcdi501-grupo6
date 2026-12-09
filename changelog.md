@@ -2,6 +2,25 @@
 
 Cada entrada indica la fecha, qué cambió y su justificación. El commit de cada cambio se ve con `git log`, y las decisiones están en `docs/bitacora_decisiones.md`.
 
+## [S2] 2026-12-09 · Validación con remuestreo y simulación
+
+### Agregado
+- `src/mcdi501/remuestreo.py`:
+  - bootstrap con intervalos percentil y BCa, y bootstrap por bloques (días);
+  - test de permutación y corrección de Holm;
+  - jackknife con valores de influencia;
+  - simulación de la carga diaria con binomial negativa y estudio de cobertura del intervalo t.
+- 19 pruebas nuevas en `tests/test_remuestreo.py` (55 en total).
+- Notebook `S2/S2_validacion_remuestreo_simulacion.ipynb`, que comprueba al inicio que parte de los mismos datos y cifras de la S1.
+- `docs/resultados_validados_s2.json` (entrada de la S3) y `docs/resultados_s2.json` (detalle), y las figuras 6 a 12.
+
+### Atendido de la retroalimentación de la S1
+- El 95 % se explica como propiedad del procedimiento y se comprueba con un estudio de cobertura.
+- Corrección de Holm para las cuatro pruebas de la S1.
+- Bootstrap de la media geométrica y de la mediana, y permutación de la prueba de proveedor.
+- Dependencia dentro de un mismo día medida con bootstrap por bloques.
+- El informe no incluye código, la portada no dice «grupal» y la referencia de la base apunta a este repositorio.
+
 ## [S1] 2026-12-02 · Correcciones tras revisar la entrega contra los requisitos
 
 ### Agregado
