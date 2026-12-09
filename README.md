@@ -23,8 +23,9 @@ En el NOC de un operador móvil, cada incidencia con pérdida de servicio baja e
 data/raw/            tabla de entrada (no se modifica)
 data/processed/      población con faltantes MCAR y valores originales
 src/mcdi501/         poblacion.py (carga, población y objetivo), inferencia.py (intervalos y pruebas),
+                     remuestreo.py (bootstrap, permutación, jackknife y Monte Carlo),
                      resultados.py (JSON y comparación con tolerancia)
-tests/               36 pruebas de casos normales, límite y de excepción (unittest)
+tests/               55 pruebas de casos normales, límite y de excepción (unittest)
 S1/                  Sumativa 1: análisis exploratorio e inferencial
 S2/                  Sumativa 2: validación con simulación y remuestreo
 docs/                resultados en JSON, figuras y bitácora de decisiones
@@ -45,7 +46,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m jupyter lab
 ```
 
-Abrir `S1/S1_analisis_exploratorio_inferencial.ipynb`, elegir el kernel **Python (mcdi501)** y ejecutar *Kernel → Restart Kernel and Run All Cells*. En macOS o Linux se usa `.venv/bin/python`.
+Abrir `S1/S1_analisis_exploratorio_inferencial.ipynb` o `S2/S2_validacion_remuestreo_simulacion.ipynb`, elegir el kernel **Python (mcdi501)** y ejecutar *Kernel → Restart Kernel and Run All Cells*. En macOS o Linux se usa `.venv/bin/python`.
 
 Las pruebas se ejecutan desde la raíz con:
 
@@ -67,6 +68,21 @@ Las pruebas se ejecutan desde la raíz con:
 | ¿Difiere la duración de las fallas de proveedor de transmisión y de energía? | No se rechaza H0 (Welch p = 0,11; Mann-Whitney p = 0,052; d = 0,13), pero la potencia es solo del 32 %: falta evidencia, no se prueba igualdad |
 
 Las conclusiones se sostienen al repetir las pruebas sin los días 6 y 20, que concentran eventos masivos de energía. El detalle está en `docs/resultados_s1.json`.
+
+## Resultados de la Sumativa 2 (validación)
+
+| Qué se validó | Resultado |
+|---|---|
+| Intervalos de la S1 con bootstrap (10.000 remuestras, percentil y BCa) | Se sostienen. Proporción, media geométrica y mediana: el BCa casi calza con el clásico. Media de sitios y de incidencias por día: el BCa se corre hacia arriba (incidencias por día: 69,4 a 89,6) |
+| Dependencia dentro de un mismo día (bootstrap por día) | La varianza real es hasta 1,6 veces la que supone la independencia; las conclusiones no cambian |
+| Prueba de proveedor con permutación | p = 0,117 (Welch: 0,110). No hay evidencia de diferencia |
+| Noche contra mañana con permutación y Holm | p = 0,0002 (mínimo posible); las tres pruebas significativas de la S1 lo siguen siendo tras Holm |
+| Estabilidad de correlaciones | Estables: duración y sitios (−0,18), sitios y prolongada (−0,14), incidencias y prolongadas por día (0,83). Inestable: duración y hora de inicio |
+| Monte Carlo de la operación mensual (binomial negativa, 10.000 meses) | 1.180 prolongadas al mes (95 %: 1.034 a 1.342); 33 % de probabilidad de al menos un día crítico. En los días de evento masivo las fallas se prolongan más (59 % contra 48 %) |
+| Cobertura del intervalo t con datos sintéticos | 95,1 %: el procedimiento cumple su nivel |
+| Robustez | Ninguna conclusión depende de un solo día ni del umbral de 8 horas; la media de sitios es sensible a outliers |
+
+Los resultados validados, que son la entrada de la Sumativa 3, están en `docs/resultados_validados_s2.json`; el detalle, en `docs/resultados_s2.json`.
 
 ## Reproducibilidad
 

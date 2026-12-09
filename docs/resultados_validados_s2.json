@@ -1,0 +1,155 @@
+{
+ "parametros_robustos": {
+  "media_geometrica_h": {
+   "estimacion": 7.98568,
+   "ic_bca_95": [
+    7.41336,
+    8.62297
+   ],
+   "ic_clasico_95": [
+    7.41292,
+    8.6027
+   ],
+   "ic_por_dia_95": [
+    7.37327,
+    8.65324
+   ]
+  },
+  "mediana_duracion_h": {
+   "estimacion": 7.08333,
+   "ic_bca_95": [
+    6.47625,
+    7.91667
+   ],
+   "ic_clasico_95": [
+    6.46833,
+    7.91667
+   ],
+   "ic_por_dia_95": [
+    6.31,
+    8.1
+   ]
+  },
+  "prop_prolongadas": {
+   "estimacion": 0.494966,
+   "ic_bca_95": [
+    0.475252,
+    0.515101
+   ],
+   "ic_clasico_95": [
+    0.474921,
+    0.515028
+   ],
+   "ic_por_dia_95": [
+    0.469407,
+    0.519972
+   ]
+  },
+  "media_q_sitios": {
+   "estimacion": 2.12679,
+   "ic_bca_95": [
+    1.98189,
+    2.32078
+   ],
+   "ic_clasico_95": [
+    1.96164,
+    2.29193
+   ],
+   "ic_por_dia_95": [
+    1.94561,
+    2.33396
+   ]
+  },
+  "media_incidencias_dia": {
+   "estimacion": 76.9032,
+   "ic_bca_95": [
+    69.4474,
+    89.5806
+   ],
+   "ic_clasico_95": [
+    66.7556,
+    87.0509
+   ],
+   "ic_por_dia_95": null
+  }
+ },
+ "correlaciones": {
+  "log_duracion~q_sitios": {
+   "rho": -0.182119,
+   "ic_bca_95": [
+    -0.223401,
+    -0.14027
+   ],
+   "clasificacion": "estable"
+  },
+  "log_duracion~hora_inicio": {
+   "rho": 0.0324703,
+   "ic_bca_95": [
+    -0.00907604,
+    0.0744863
+   ],
+   "clasificacion": "inestable"
+  },
+  "q_sitios~prolongada": {
+   "rho": -0.138308,
+   "ic_bca_95": [
+    -0.179547,
+    -0.0964383
+   ],
+   "clasificacion": "estable"
+  },
+  "incidencias_dia~prolongadas_dia": {
+   "rho": 0.82516,
+   "ic_bca_95": [
+    0.555599,
+    0.94047
+   ],
+   "clasificacion": "estable"
+  }
+ },
+ "pruebas": {
+  "z_noche_vs_manana": {
+   "p_permutacion": 0.00019998,
+   "p_holm": 5.90596e-18
+  },
+  "chi2_franja": {
+   "p_holm": 4.01499e-19
+  },
+  "chi2_region": {
+   "p_holm": 7.3826e-21
+  },
+  "welch_tx_proveedor_vs_energia": {
+   "p_permutacion": 0.116588,
+   "p_holm": 0.110448
+  }
+ },
+ "observaciones_influyentes": {
+  "dias": [
+   6,
+   20
+  ],
+  "detalle": {
+   "prop_prolongadas": 6,
+   "media_geometrica_h": 1,
+   "dif_noche_manana_pp": 6,
+   "v_cramer_franja": 6,
+   "razon_tx_energia": 6
+  }
+ },
+ "montecarlo": {
+  "prolongadas_mes_media": 1179.81,
+  "prolongadas_mes_95": [
+   1034.0,
+   1342.0
+  ],
+  "p_algun_dia_critico": 0.3317,
+  "umbral_dia_critico": 77,
+  "cobertura_ic_t_31_dias": 0.9512
+ },
+ "efecto_diseno_por_dia": {
+  "media_geometrica_h": 1.12981,
+  "mediana_duracion_h": 1.61039,
+  "prop_prolongadas": 1.62502,
+  "media_q_sitios": 1.3903
+ }
+}
