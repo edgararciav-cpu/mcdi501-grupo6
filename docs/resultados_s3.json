@@ -30,7 +30,44 @@
     "filas_perdidas_entrenamiento": 200,
     "filas_perdidas_prueba": 85
    }
-  }
+  },
+  "supuestos": {
+   "r2": 0.125413,
+   "p_global": 8.2321e-27,
+   "breusch_pagan_p": 8.29448e-05,
+   "asimetria_residuos": 2.14884,
+   "curtosis_exceso": 5.11676
+  },
+  "preservacion": [
+   {
+    "nombre": "original",
+    "n": 2381,
+    "media log2": 0.499875,
+    "desv. est. log2": 0.985396,
+    "Spearman con duración": -0.18378
+   },
+   {
+    "nombre": "eliminacion",
+    "n": 2096,
+    "media log2": 0.498638,
+    "desv. est. log2": 0.992914,
+    "Spearman con duración": -0.18158
+   },
+   {
+    "nombre": "mediana",
+    "n": 2381,
+    "media log2": 0.438952,
+    "desv. est. log2": 0.945532,
+    "Spearman con duración": -0.161805
+   },
+   {
+    "nombre": "regresion",
+    "n": 2381,
+    "media log2": 0.500556,
+    "desv. est. log2": 0.939624,
+    "Spearman con duración": -0.171868
+   }
+  ]
  },
  "stepwise": {
   "terminos": [
@@ -824,6 +861,139 @@
    "dif_auc_ls": -0.0082746
   }
  ],
+ "busqueda_bic": {
+  "combinaciones": 95,
+  "mejores": [
+   {
+    "nombre": 0,
+    "modelo": "franja + zona + log2(sitios)",
+    "parámetros": 8,
+    "AIC": 2177.13,
+    "BIC": 2220.48
+   },
+   {
+    "nombre": 1,
+    "modelo": "franja + zona + log2(sitios) + multirregion",
+    "parámetros": 9,
+    "AIC": 2177.79,
+    "BIC": 2226.55
+   },
+   {
+    "nombre": 2,
+    "modelo": "franja + zona + tipo de falla + log2(sitios)",
+    "parámetros": 11,
+    "AIC": 2179.38,
+    "BIC": 2238.98
+   },
+   {
+    "nombre": 3,
+    "modelo": "franja + zona + tipo de falla + log2(sitios) + multirregion",
+    "parámetros": 12,
+    "AIC": 2180.17,
+    "BIC": 2245.19
+   }
+  ]
+ },
+ "entrenamiento_y_prueba": {
+  "completo": {
+   "entrenamiento": {
+    "VN": 555.0,
+    "FP": 287.0,
+    "FN": 325.0,
+    "VP": 499.0,
+    "accuracy": 0.632653,
+    "precision": 0.63486,
+    "recall": 0.605583,
+    "f1": 0.619876,
+    "auc": 0.68195
+   },
+   "prueba": {
+    "VN": 243.0,
+    "FP": 118.0,
+    "FN": 141.0,
+    "VP": 213.0,
+    "accuracy": 0.637762,
+    "precision": 0.643505,
+    "recall": 0.601695,
+    "f1": 0.621898,
+    "auc": 0.691011
+   }
+  },
+  "stepwise": {
+   "entrenamiento": {
+    "VN": 562.0,
+    "FP": 280.0,
+    "FN": 331.0,
+    "VP": 493.0,
+    "accuracy": 0.633253,
+    "precision": 0.637775,
+    "recall": 0.598301,
+    "f1": 0.617408,
+    "auc": 0.687769
+   },
+   "prueba": {
+    "VN": 236.0,
+    "FP": 125.0,
+    "FN": 137.0,
+    "VP": 217.0,
+    "accuracy": 0.633566,
+    "precision": 0.634503,
+    "recall": 0.612994,
+    "f1": 0.623563,
+    "auc": 0.682888
+   }
+  },
+  "reducido": {
+   "entrenamiento": {
+    "VN": 560.0,
+    "FP": 282.0,
+    "FN": 352.0,
+    "VP": 472.0,
+    "accuracy": 0.619448,
+    "precision": 0.625995,
+    "recall": 0.572816,
+    "f1": 0.598226,
+    "auc": 0.669419
+   },
+   "prueba": {
+    "VN": 247.0,
+    "FP": 114.0,
+    "FN": 161.0,
+    "VP": 193.0,
+    "accuracy": 0.615385,
+    "precision": 0.628664,
+    "recall": 0.545198,
+    "f1": 0.583964,
+    "auc": 0.666346
+   }
+  }
+ },
+ "diagnostico": {
+  "lr_cuadratico": 0.00138932,
+  "p_linealidad": 0.970267,
+  "cook_max": 0.0113964,
+  "n_cook_sobre_4n": 49,
+  "n_cook_sobre_0_5": 0,
+  "residuos_sobre_2": 0.0132053,
+  "residuo_max": 2.7534,
+  "auc_sin_influyentes": 0.689156,
+  "hosmer_lemeshow": 11.4506,
+  "p_hosmer_lemeshow": 0.323503,
+  "or_con_y_sin_influyentes": {
+   "noche": [
+    2.6342,
+    2.84613
+   ],
+   "madrugada": [
+    1.8964,
+    2.03813
+   ],
+   "sitios": [
+    0.74553,
+    0.690057
+   ]
+  }
+ },
  "elegido": "completo",
  "umbral_operativo": {
   "umbral": 0.41,
@@ -1903,7 +2073,8 @@
    "auc_prueba": 0.704401,
    "recall_prueba": 0.620253,
    "auc_mismas_filas": 0.704401,
-   "recall_mismas_filas": 0.620253
+   "recall_mismas_filas": 0.620253,
+   "accuracy_mismas_filas": 0.646032
   },
   "mediana": {
    "n_entrena": 1666,
@@ -1916,6 +2087,7 @@
    "recall_prueba": 0.596045,
    "auc_mismas_filas": 0.703383,
    "recall_mismas_filas": 0.598101,
+   "accuracy_mismas_filas": 0.644444,
    "auc_filas_imputadas": 0.612262
   },
   "regresion": {
@@ -1929,6 +2101,7 @@
    "recall_prueba": 0.601695,
    "auc_mismas_filas": 0.702386,
    "recall_mismas_filas": 0.610759,
+   "accuracy_mismas_filas": 0.647619,
    "auc_filas_imputadas": 0.610862
   }
  }

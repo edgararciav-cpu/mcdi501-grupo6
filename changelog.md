@@ -2,6 +2,13 @@
 
 Cada entrada indica la fecha, qué cambió y su justificación. El commit de cada cambio se ve con `git log`, y las decisiones están en `docs/bitacora_decisiones.md`.
 
+## [S3] 2026-12-18 · Diagnóstico del modelo
+
+### Agregado
+- Notebook S3: supuestos de la imputación y correlaciones de la S1 (3.3), búsqueda del menor BIC entre 95 combinaciones (4),
+  métricas de entrenamiento y prueba (4.5) y diagnóstico con linealidad, distancia de Cook, residuos y calibración (4.6).
+- Figura 17 y las cifras nuevas en `docs/resultados_s3.json`. Las cifras anteriores no cambian.
+
 ## [S3] 2026-12-16 · Cierre: imputación, regresión logística y bootstrap del modelo
 
 ### Agregado
