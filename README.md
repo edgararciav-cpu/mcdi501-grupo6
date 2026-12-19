@@ -24,10 +24,12 @@ data/raw/            tabla de entrada (no se modifica)
 data/processed/      población con faltantes MCAR y valores originales
 src/mcdi501/         poblacion.py (carga, población y objetivo), inferencia.py (intervalos y pruebas),
                      remuestreo.py (bootstrap, permutación, jackknife y Monte Carlo),
+                     modelos.py (imputación, regresión logística, stepwise por AIC y bootstrap del modelo),
                      resultados.py (JSON y comparación con tolerancia)
-tests/               55 pruebas de casos normales, límite y de excepción (unittest)
+tests/               68 pruebas de casos normales, límite y de excepción (unittest)
 S1/                  Sumativa 1: análisis exploratorio e inferencial
 S2/                  Sumativa 2: validación con simulación y remuestreo
+S3/                  Sumativa 3: imputación, regresión logística y bootstrap del modelo
 docs/                resultados en JSON, figuras y bitácora de decisiones
 .github/workflows/   ejecuta las pruebas en Windows y Linux en cada push
 changelog.md         cambios por sumativa, con fecha y justificación
@@ -46,7 +48,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m jupyter lab
 ```
 
-Abrir `S1/S1_analisis_exploratorio_inferencial.ipynb` o `S2/S2_validacion_remuestreo_simulacion.ipynb`, elegir el kernel **Python (mcdi501)** y ejecutar *Kernel → Restart Kernel and Run All Cells*. En macOS o Linux se usa `.venv/bin/python`.
+Abrir `S1/S1_analisis_exploratorio_inferencial.ipynb`, `S2/S2_validacion_remuestreo_simulacion.ipynb` o `S3/S3_cierre_modelamiento.ipynb`, elegir el kernel **Python (mcdi501)** y ejecutar *Kernel → Restart Kernel and Run All Cells*. En macOS o Linux se usa `.venv/bin/python`.
 
 Las pruebas se ejecutan desde la raíz con:
 
@@ -83,6 +85,20 @@ Las conclusiones se sostienen al repetir las pruebas sin los días 6 y 20, que c
 | Robustez | Ninguna conclusión depende de un solo día ni del umbral de 8 horas; la media de sitios es sensible a outliers |
 
 Los resultados validados, que son la entrada de la Sumativa 3, están en `docs/resultados_validados_s2.json`; el detalle, en `docs/resultados_s2.json`.
+
+## Resultados de la Sumativa 3 (modelo)
+
+| Qué se hizo | Resultado |
+|---|---|
+| Imputación de los 285 sitios faltantes (eliminación, mediana y regresión) | La regresión no tiene sesgo y tiene 16 % menos error que la mediana, pero sus predictores explican solo el 12,5 % de la variación. La mediana subestima los sitios 1,4 veces |
+| Tres regresiones logísticas (completo, stepwise por AIC y reducido por zonas) | Se elige el completo (franja, región, tipo de falla y log2 de sitios): AUC 0,691 [0,650; 0,730]. El stepwise es equivalente y el reducido pierde AUC de forma significativa |
+| Factores de una falla prolongada | Noche OR 2,63 y madrugada 1,90 frente a la mañana; cada duplicación de sitios OR 0,75; norte con más riesgo (XV OR 3,97). El tipo de falla no influye |
+| Multicolinealidad | VIF máximo 1,51; VIF generalizado ajustado bajo 1,02 |
+| Bootstrap del modelo (10.000 réplicas, percentil y BCa) | 11 de 23 coeficientes estables. Por días completos la región pierde precisión (efecto de diseño hasta 2,2); franja y sitios se mantienen |
+| Umbral operativo | Con 0,41 detecta el 81 % de las fallas prolongadas, con 59 % de aciertos por alerta |
+| Impacto de la imputación | Casi no cambia el desempeño (AUC 0,702 a 0,704 en las mismas filas); la mediana atenúa el efecto de los sitios |
+
+El detalle está en `docs/resultados_s3.json`.
 
 ## Reproducibilidad
 
